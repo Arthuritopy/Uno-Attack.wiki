@@ -3,6 +3,7 @@
 ![Arduino](https://github.com/user-attachments/assets/05a44c70-fbb9-42de-8ef7-e2aea082703d)
 
 This project aims to attack a vault represented by an arduino Uno.
+The goal must be achieved by a hardware attack using a fault injection and/or power analysis. 
 
 ## Serial COM
 After flashing the firmware, it quickly came that the usb serial port of the arduino uno was unusable :
