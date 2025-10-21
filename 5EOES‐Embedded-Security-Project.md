@@ -35,4 +35,8 @@ Well done, a password can be entered but the access is denied. A valid password 
 Before going further, we need to make the arduino open to attack. Meaning that we can access the pins of the ATMEGA328p microcontroller for future measures. 
 First, remove the ATMEGA328p mcu then wire it according to the following schematic : 
 
-![alt](url)
+![ATMEGA328p schematic](https://github.com/Arthuritopy/Uno-Attack/blob/main/Image/ATMEGA328p%20schematic)
+
+Note that the values of the resistors and capacitors are respectively : 100 Ohms and between 100 to 300 µF.
+
+## Power Analysis 
