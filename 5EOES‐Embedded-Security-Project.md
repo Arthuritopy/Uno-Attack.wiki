@@ -31,7 +31,7 @@ Well done, a password can be entered but the access is denied.
 
 Well done, a password can be entered but the access is denied. A valid password must be entered to access the secret key phrase hidden into the vault.
 
-### Preparation to Analysis
+## Preparation to Analysis
 Before going further, we need to make the arduino open to attack. Meaning that we can access the pins of the ATMEGA328p microcontroller for future measures. 
 First, remove the ATMEGA328p mcu then wire it according to the following schematic : 
 
