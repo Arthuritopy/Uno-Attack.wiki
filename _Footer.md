@@ -1,1 +1,1 @@
-_**[Preliminary work]**_(https://github.com/Arthuritopy/Uno-Attack/wiki/Preliminary-work)
+[Preliminary work](https://github.com/Arthuritopy/Uno-Attack/wiki/Preliminary-work)
