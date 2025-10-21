@@ -1,1 +1,0 @@
-[Preliminary work](https://github.com/Arthuritopy/Uno-Attack/wiki/Preliminary-work)
