@@ -1,1 +1,1 @@
-_**Session 1 **_ [Embedded Security Project](https://github.com/Arthuritopy/Uno-Attack/wiki/Session-1#embedded-security-project)
+_**Preliminary work **_ [Embedded Security Project](https://github.com/Arthuritopy/Uno-Attack/wiki/Session-1#embedded-security-project)
