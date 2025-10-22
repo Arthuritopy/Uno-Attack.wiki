@@ -6,8 +6,10 @@ This project aims to attack and find the password securing a vault represented b
 ## Firmware
 First of all, the firmware needs to be flashed on the arduino uno using the following command in the avrdude folder : 
 
+**Windows**
+
     .\avrdude.exe -v -patmega328p -carduino -P COMXX -b115200 -Uflash:w:secure_sketch_v20251015.2.elf 
-Important : use the correct COM port and copy the firmware into the avrdude folder before exuting the command.
+Important : use the correct COM port (check your Device Manager) and copy the firmware into the avrdude folder before exuting the command.
 
 ## Communication 
 
