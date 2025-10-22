@@ -71,3 +71,7 @@ Secondly, we can analyze the power trace length vulnerability. When trying every
 After finding that, with the help of a hint, the first character is 'f', we can try any other second character (using ASCII characters taken from the decimal range 33 (!) to 126 (~)) automatically and look at the power traces. The character associated with the longest trace length will be the correct one. The process can be applied for the rest of the password. We can continue until "Access Granted".
 
 ## Countermeasures
+
+## Attack Tree 
+
+## Vulnerability Assessment
