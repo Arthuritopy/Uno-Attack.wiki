@@ -40,3 +40,28 @@ First, remove the ATMEGA328p mcu then wire it according to the following schemat
 Note that the values of the resistors and capacitors are respectively : 100 Ohms and between 100 to 300 µF.
 
 ## Power Analysis 
+Power Analysis is a form of side-channel attack used to break password checks an real cryptographic systems. The most basic type of power analysis is a simple extension of a timing analysis attack, used to find a 4 digit PIN for example, except that the analysis inspects the power profile during execution. Power analysis can be separated in two categories : simple (SPA) and differential (DPA). 
+
+### Simple vs Differential Power Analysis
+An SPA allows to examine, visually in general, the execution of an algorithm via the power consumption. The power trace of an execution can show a identifiable pattern from specific algorithm steps. 
+SPA can be more difficult than DPA in a noisy or low-resolution leakage scenario but is much simpler. It is particularly effective against weak implementations or unsecured PIN/verification routines. 
+
+DPA uses statistical analysis of many power traces to extract secret information. It is useful when dealing with extremely small biases in power consumption that are invisible in a single power trace. DPA requires thousands to billion of traces but it is far more effective than SPA against well-designed, non-protected implementations. 
+
+In  this project, the most appropriate approach is through a single power analysis. The Arduino and his firmware are a weak implementation than can be attacked with visible power traces. DPA would be overkill since we don't need to extract subtle correlations. The vulnerability is structural and visible in single traces.
+
+### Vulnerability
+The firmware check a password input following an early_exit_compare function. This means that the function exits immediately when it finds a mismatch and creates a distinctive power signature for each character position. The signal can be analyzed via the Chipwhisperer and the resulting plot should look like this example : 
+
+![Power Traces Example](https://github.com/Arthuritopy/Uno-Attack/blob/main/Image/Power_Traces_example)
+
+In this example, the power trace repeat itself each times a character input is correct. As soon as the function sees an incorrect character, the power trace switch to another step of the execution. 
+
+In addition, the pin 13 is set to LOW for the entire time except for the duration of the password verification (set to HIGH).
+
+### Attack Strategy 
+First of all, the pin 13 helps to find the first correct character by making a timing analysis. When entering the password verification with a one character input, the duration of the variable set to HIGH can indicate the first character if timing is greater then the other tries.
+
+Another way of finding  
+
+After finding that, with the help of a hint, the first character is 'f', we can try any other second character (using ASCII characters taken from the decimal range 33 (!) to 126 (~)) automatically and look at the power traces. If the same power trace as the first character appears, this means that the second character has been found. The process can be applied for the rest of the password. We can continue until "Access Granted". 
