@@ -95,7 +95,9 @@ This method is simple and effective. We simply remove the early exit that termin
 
 #3 It returns a result == 0 only if all characters matched but we always check all 8 characters. 
 
-### 
+### Hash-based Comparison 
+
+
 
 ## Attack Tree 
 
