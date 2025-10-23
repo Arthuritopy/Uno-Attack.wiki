@@ -97,6 +97,26 @@ This method is simple and effective. We simply remove the early exit that termin
 
 ### Hash-based Comparison 
 
+This second option can be added to the first countermeasure to increase security. 
+
+The idea is to hash the password with a salt so that we never store the actual password into the firmware. The hash is stored and compared with the hash of the challenge password. The major advantage is that even one false character will result in a complete different hash value meaning that the power traces are unusable to know character is incorrect. 
+
+Here is an example of what a hash-based comparison could look like : 
+
+    # Store only the hash value
+    const uint8_t PASSWORD_HASH[32] = { 
+    0x3a, 0x7b, 0x9c, ... 
+    };
+
+    bool check(const char *attempt) {
+        # Hash the attempt password
+        uint8_t attempt_hash[32];
+        sha3_hash(attempt, attempt_hash);
+  
+        # Compare hashes (constant-time)
+        return constant_time_compare_bytes(attempt_hash, PASSWORD_HASH, 32);
+    }
+
 
 
 ## Attack Tree 
