@@ -95,6 +95,8 @@ This method is simple and effective. We simply remove the early exit that termin
 
 #3 It returns a result == 0 only if all characters matched but we always check all 8 characters. 
 
+### 
+
 ## Attack Tree 
 
 [Attack_Tree.drawio](https://github.com/Arthuritopy/Uno-Attack/blob/main/Attack_tree.drawio)
