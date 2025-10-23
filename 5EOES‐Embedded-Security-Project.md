@@ -72,7 +72,28 @@ After finding that, with the help of a hint, the first character is 'f', we can 
 
 ## Countermeasures
 
-No single-fix will work, it is better to combine multiple countermeasures to raise the attacker effort.  
+No single-fix will work, it is better to combine multiple countermeasures to raise the attacker effort.
+The following countermeasures helps to increase the security against side-channel attacks.  
+
+### Constant Time Comparison 
+
+This method is simple and effective. We simply remove the early exit that terminates on the first differing byte and force the firmware to check all characters in one step. 
+    
+    bool constant_time_compare(const char *attempt) {
+        size_t pass_len = sizeof(PASSWORD) - 1;
+        
+        volatile uint8_t result = 0; #1
+
+        for (size_t i = 0; i < pass_len; ++i) {
+            result |= (PASSWORD[i] ^ attempt[i]); #2
+        }
+    return (result == 0); #3
+
+#1 A volatile keyword is added to ensure that the compiler keeps every operation as written and keep a constant-time behavior.
+
+#2 We calculate the XOR ('^'), meaning that if bytes are the same the result is zero and nonzero otherwise. The OR ('|') accumulate all XORs, meaning that if a single bit differs, the mismatch will be remembered. 
+
+#3 It returns a result == 0 only if all characters matched but we always check all 8 characters. 
 
 ## Attack Tree 
 
