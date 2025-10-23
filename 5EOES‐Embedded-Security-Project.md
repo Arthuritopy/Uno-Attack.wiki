@@ -117,7 +117,7 @@ Here is an example of what a hash-based comparison could look like :
         return constant_time_compare_bytes(attempt_hash, PASSWORD_HASH, 32);
     }
 
-
+The complete secured firmware that includes these countermeasures is available here [Secured Firmware](https://github.com/Arthuritopy/Uno-Attack/blob/main/Firmware/secure_sketch_v20251015.2_countermeasured.ino)
 
 ## Attack Tree 
 
