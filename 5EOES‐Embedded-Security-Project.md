@@ -92,6 +92,8 @@ Secondly, we can analyze the mean power trace length vulnerability. When trying 
 
 After finding that, with the help of a hint, the first character is 'f', we can try any other second character (using ASCII characters taken from the decimal range 33 (!) to 126 (~)) automatically and look at the power traces. The character associated with the longest trace length will be the correct one. The process can be applied for the rest of the password. We can continue until "Access Granted".
 
+Unfortunately, due to a lack of time, i do not have a notebook ready for this attack.
+
 ## Countermeasures
 
 No single-fix will work, it is better to combine multiple countermeasures to raise the attacker effort.
@@ -156,3 +158,16 @@ Using Chacha20, the serial COM and UART can be ciphered. To be able to read an o
 [Attack_Tree.drawio](https://github.com/Arthuritopy/Uno-Attack/blob/main/Attack_tree.drawio)
 
 ## Vulnerability Assessment
+
+Based on my attack strategy, i could evaluate the severity of this attack using the CVSS v4.0 : 
+
+    CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:H/SI:N/SA:N/E:A/S:N/AU:Y/R:A/V:C/U:Red
+
+This simulation gave me a score of 6.7/Medium score. The vulnerabilities found on this firmware and board are significant because it make things easy to get full access at the hash and salt protecting critical information. 
+
+
+***
+
+End of line 
+
+***
