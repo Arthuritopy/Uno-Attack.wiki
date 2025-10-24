@@ -39,7 +39,29 @@ First, remove the ATMEGA328p mcu then wire it according to the following schemat
 
 ![ATMEGA328p schematic](https://github.com/Arthuritopy/Uno-Attack/blob/main/Image/ATMEGA328p%20schematic)
 
-Note that the values of the resistors and capacitors are respectively : 100 Ohms and between 100 to 300 µF.
+Note that the values of the resistors and capacitors are respectively : 100 Ohms and between 100 to 300 µF. The Tx and Rx can be connect to the Pin 16 and 17 on the ATMEGA : 
+
+![ATMEGA328p](https://www.bitfoic.com/upload/20231213/25844c0c0e8684550735d6f25012063d.jpg)
+
+### ChipWhisperer 
+
+To make this analysis work, we have to use a CW Nano. 
+First of all, the ChipWhisperer toolchain must be downloaded following this guide : https://chipwhisperer.readthedocs.io/en/latest/
+
+According to the [Chiwhisperer Pinout](https://chipwhisperer.readthedocs.io/en/v6.0.0b/Capture/20-pin-connector.html#id15), we can connect the arduino to the CW nano as follows : 
+
+| Pin CW | Name      | Pin Arduino |
+|-------------|-----------|-------------|
+| 8           | VREF      | 5V
+| 10          | UART Rx   | 16
+| 11          | UART Tx   | 17
+| 17          | GND       | GND
+
+To prevent from interference and noise with the integrated target in the nano board , you have to desolder those pads : 
+
+![CW Nano pads](https://github.com/parastuffs/Embedded-Security/raw/main/Images/cw-nano-jumpers.jpg)
+
+Before moving on, the last step is to configure this embedded target as high impedance following this guide [Configure the embedded target as high Z](https://github.com/parastuffs/Embedded-Security/wiki/Connecting-to-an-external-target#configure-the-embedded-target-as-high-z)
 
 ## Power Analysis 
 Power Analysis is a form of side-channel attack used to break password checks an real cryptographic systems. The most basic type of power analysis is a simple extension of a timing analysis attack, used to find a 4 digit PIN for example, except that the analysis inspects the power profile during execution. Power analysis can be separated in two categories : simple (SPA) and differential (DPA). 
