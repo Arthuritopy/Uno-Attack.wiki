@@ -125,7 +125,9 @@ A random delay can be added to the password verification to obtain an unpredicta
 
 The complete secured firmware that includes these countermeasures is available here [Secured Firmware](https://github.com/Arthuritopy/Uno-Attack/blob/main/Firmware/secure_sketch_v20251015.2_countermeasured.ino)
 
+### Cipher Serial COM
 
+Using Chacha20, the serial COM and UART can be ciphered. To be able to read an output in plain text, the attackers pc have to decrypt the data extracted from the execution. 
 
 ## Attack Tree 
 
