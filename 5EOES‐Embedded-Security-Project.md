@@ -66,7 +66,7 @@ In addition, the pin 13 is set to LOW for the entire time except for the duratio
 ### Attack Strategy 
 First of all, the pin 13 helps to find the first correct character by making a timing analysis. When entering the password verification with a one character input, the duration of the variable set to HIGH can indicate the first character if timing is greater then the other tries.
 
-Secondly, we can analyze the power trace length vulnerability. When trying every character, the returning power trace can be compared between all tries. The correct character will produce the longest trace compared to others. 
+Secondly, we can analyze the mean power trace length vulnerability. When trying every character, the returning power trace can be compared between all tries. The correct character will produce the longest trace compared to others. 
 
 After finding that, with the help of a hint, the first character is 'f', we can try any other second character (using ASCII characters taken from the decimal range 33 (!) to 126 (~)) automatically and look at the power traces. The character associated with the longest trace length will be the correct one. The process can be applied for the rest of the password. We can continue until "Access Granted".
 
@@ -117,7 +117,15 @@ Here is an example of what a hash-based comparison could look like :
         return constant_time_compare_bytes(attempt_hash, PASSWORD_HASH, 32);
     }
 
+### Random Delay 
+
+A random delay can be added to the password verification to obtain an unpredictable behavior. This delay comes at the start and/or the finish of the verification. It will transform the traces into just noise without a pattern. 
+
+    delayMicroseconds(random(50, 200));  # Random wait before and/or after
+
 The complete secured firmware that includes these countermeasures is available here [Secured Firmware](https://github.com/Arthuritopy/Uno-Attack/blob/main/Firmware/secure_sketch_v20251015.2_countermeasured.ino)
+
+
 
 ## Attack Tree 
 
